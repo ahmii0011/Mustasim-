@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Mustasim 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:#edf5f6;
+  color:#253443;
+  font-family:"Nunito",sans-serif;
+}
+
+/* Background dots */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(#bfd2d8 1.3px, transparent 1.3px);
+  background-size:38px 38px;
+  opacity:.55;
+  pointer-events:none;
+}
+
+.page{
+  position:relative;
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  animation:fade .7s ease;
+}
+
+.page.active{
+  display:flex;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(15px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* TOP LABEL */
+.label{
+  background:#fffdfb;
+  border-radius:50px;
+  padding:18px 38px;
+  font-size:20px;
+  letter-spacing:8px;
+  color:#477080;
+  box-shadow:0 3px 0 #efb1bf;
+  margin-bottom:45px;
+}
+
+.label span{
+  color:#ee89a1;
+  margin-right:15px;
+}
+
+/* HEADINGS */
+.title{
+  font-family:"DM Serif Display",serif;
+  font-size:clamp(42px,8vw,85px);
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.subtitle{
+  font-family:"Caveat",cursive;
+  color:#3283a2;
+  font-size:clamp(28px,5vw,48px);
+  text-align:center;
+}
+
+/* FLOWERS */
+.flower{
+  position:absolute;
+  font-size:65px;
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.08));
+}
+
+/* ENVELOPE */
+.envelope-area{
+  margin-top:90px;
+  text-align:center;
+}
+
+.envelope{
+  width:min(560px,90vw);
+  height:320px;
+  background:#fff9ef;
+  border:5px solid #b77e68;
+  border-radius:30px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 20px 25px rgba(60,80,90,.15);
+  transition:.4s;
+}
+
+.envelope:hover{
+  transform:translateY(-8px) scale(1.02);
+}
+
+.envelope::before,
+.envelope::after{
+  content:"";
+  position:absolute;
+  width:50%;
+  height:100%;
+  top:0;
+  border-top:4px solid #b77e68;
+}
+
+.envelope::before{
+  left:0;
+  border-right:3px solid #b77e68;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+
+.envelope::after{
+  right:0;
+  border-left:3px solid #b77e68;
+  clip-path:polygon(100% 0,0 50%,100% 100%);
+}
+
+.envelope-heart{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  font-size:50px;
+}
+
+.tap{
+  margin-top:30px;
+  font-size:18px;
+  letter-spacing:4px;
+  color:#52727f;
+}
+
+/* BUTTON */
+.btn{
+  border:none;
+  padding:18px 45px;
+  border-radius:50px;
+  background:#3d9bc0;
+  color:white;
+  font-family:"Nunito";
+  font-weight:800;
+  font-size:20px;
+  letter-spacing:4px;
+  cursor:pointer;
+  box-shadow:0 7px 0 #24708e;
+  transition:.2s;
+}
+
+.btn:active{
+  transform:translateY(5px);
+  box-shadow:0 2px 0 #24708e;
+}
+
+/* BIRTHDAY CARD */
+.card{
+  width:min(650px,92vw);
+  background:#fffdf9;
+  border:2px solid #efbdc8;
+  border-radius:35px;
+  padding:70px 35px 40px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(40,70,80,.12);
+  position:relative;
+}
+
+.card h2{
+  font-family:"Nunito";
+  font-size:clamp(42px,7vw,65px);
+  margin:20px 0;
+}
+
+.card p{
+  font-family:"Caveat";
+  font-size:35px;
+  color:#26313a;
+}
+
+.memory-number{
+  letter-spacing:8px;
+  color:#517889;
+  margin-top:55px;
+  font-weight:800;
+}
+
+.nav{
+  margin-top:40px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.round{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:2px solid #efb5c1;
+  background:#fff;
+  color:#3484a1;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* LETTER */
+.letter{
+  width:min(800px,95vw);
+  background:#fffdf7;
+  border:2px solid #efc7cc;
+  border-radius:30px;
+  padding:55px 45px;
+  box-shadow:0 15px 40px rgba(40,70,80,.12);
+}
+
+.letter p{
+  font-size:clamp(18px,3vw,28px);
+  line-height:1.8;
+  margin-bottom:35px;
+  color:#3f4650;
+}
+
+.divider{
+  border-top:4px dashed #7191a0;
+  margin:35px 0;
+}
+
+.sign{
+  font-family:"Caveat";
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+.friend{
+  letter-spacing:8px;
+  color:#467386;
+  font-size:20px;
+}
+
+/* CONFETTI */
+.confetti{
+  font-size:45px;
+  margin-bottom:10px;
+  animation:float 2s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{
+    transform:translateY(-10px);
+  }
+}
+
+/* FINAL */
+.final h1{
+  font-family:"DM Serif Display";
+  font-size:clamp(55px,10vw,110px);
+  text-align:center;
+}
+
+.final p{
+  font-family:"Caveat";
+  font-size:45px;
+  color:#3484a1;
+  margin:20px;
+  text-align:center;
+}
+
+@media(max-width:600px){
+
+  .label{
+    font-size:13px;
+    letter-spacing:4px;
+    padding:15px 20px;
+    margin-bottom:30px;
+  }
+
+  .envelope{
+    height:220px;
+  }
+
+  .letter{
+    padding:35px 25px;
+  }
+
+  .card{
+    padding:50px 20px 30px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+
+  <div class="label">
+    <span>♥</span> A CUTE BIRTHDAY SURPRISE
+  </div>
+
+  <h1 class="title">Open this cutieee</h1>
+
+  <p class="subtitle">
+    happy birthday cutie ♥
+  </p>
+
+  <div class="envelope-area">
+    <div class="envelope" onclick="nextPage(2)">
+      <div class="envelope-heart">♥</div>
+    </div>
+
+    <p class="tap">TAP TO OPEN</p>
+  </div>
+
+</section>
+
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+
+  <div class="label">
+    <span>♥</span> OUR ALBUM
+  </div>
+
+  <h1 class="title">our little album</h1>
+
+  <p style="font-size:24px;text-align:center;">
+    a few of my favourite moments with you ♡
+  </p>
+
+  <div class="card" style="margin-top:60px;">
+
+    <div class="confetti">🎂 ✨ 🎉</div>
+
+    <h2>Happy Birthday Mustasim!! 🎉</h2>
+
+    <p>
+      thank you for showing up — for everything, every time.
+    </p>
+
+    <div class="memory-number">
+      MEMORY 01 / 03
+    </div>
+
+    <div class="nav">
+      <button class="round" onclick="nextPage(1)">←</button>
+      <button class="round" onclick="nextPage(3)">→</button>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+
+  <div class="label">
+    <span>♥</span> FOR MUSTASIM
+  </div>
+
+  <h1 class="title">a little birthday letter</h1>
+
+  <div class="letter" style="margin-top:45px;">
+
+    <p>
+      there's no card big enough for everything i'd like to say,
+      so i made you a little corner filled with good wishes,
+      happy memories and lots of love.
+    </p>
+
+    <p>
+      thank you for the small and unseen things —
+      the way you check in, the jokes, the laughs,
+      and all the moments that make life a little better.
+    </p>
+
+    <p>
+      i hope today you feel celebrated.
+      i hope this new year brings you happiness,
+      beautiful memories and many reasons to smile.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="sign">with all my love,</div>
+
+    <div class="friend">— YOUR FRIEND</div>
+
+  </div>
+
+  <br><br>
+
+  <button class="btn" onclick="nextPage(4)">
+    ONE LAST SURPRISE →
+  </button>
+
+</section>
+
+
+<!-- PAGE 4 -->
+<section class="page final" id="page4">
+
+  <div class="label">
+    <span>♥</span> HAPPY BIRTHDAY
+  </div>
+
+  <h1>Mustasim 🎂</h1>
+
+  <p>
+    May your day be full of happiness,
+    smiles & beautiful memories ♥
+  </p>
+
+  <div style="font-size:100px;margin-top:30px;">
+    🎂🎉🎈
+  </div>
+
+  <br>
+
+  <button class="btn" onclick="nextPage(1)">
+    START AGAIN ↺
+  </button>
+
+</section>
+
+
+<script>
+
+function nextPage(number){
+
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page"+number).classList.add("active");
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+</script>
+
+</body>
+</html>
